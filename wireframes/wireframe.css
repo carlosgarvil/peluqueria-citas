@@ -1,0 +1,46 @@
+/* Estilo wireframe: escala de grises, cajas y texto. Sin colores ni imágenes. */
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: #e5e5e5; font-family: Arial, Helvetica, sans-serif; color: #222; }
+.lienzo { margin: 0 auto 16px; background: #fff; border: 2px solid #444; }
+.movil { width: 390px; min-height: 780px; }
+.escritorio { width: 1024px; min-height: 600px; display: flex; }
+.titulo-wf { width: 390px; margin: 0 auto 8px; font-size: 13px; color: #555; }
+.escritorio + .nota, .titulo-wf.ancho { width: 1024px; }
+.cabecera { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-bottom: 2px solid #444; }
+.logo { width: 90px; height: 28px; border: 2px dashed #666; display: flex; align-items: center; justify-content: center; font-size: 11px; }
+.menu { width: 28px; height: 20px; border-top: 3px solid #444; border-bottom: 3px solid #444; position: relative; }
+.menu::after { content: ""; position: absolute; left: 0; right: 0; top: 5px; border-top: 3px solid #444; }
+.contenido { padding: 14px 12px; }
+h1 { font-size: 20px; margin: 4px 0 10px; }
+h2 { font-size: 15px; margin: 14px 0 8px; }
+.pasos { display: flex; gap: 4px; margin-bottom: 14px; }
+.paso { flex: 1; border: 2px solid #999; padding: 6px 4px; font-size: 11px; text-align: center; color: #777; }
+.paso.activo { border-color: #222; background: #d4d4d4; color: #111; font-weight: bold; }
+.fila { display: flex; align-items: center; gap: 8px; border: 1px solid #999; padding: 10px 8px; margin-bottom: 6px; font-size: 13px; }
+.fila .crece { flex: 1; }
+.check { width: 18px; height: 18px; border: 2px solid #444; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
+.caja { border: 2px solid #666; padding: 10px; margin: 10px 0; font-size: 13px; background: #f2f2f2; }
+.botones { display: flex; justify-content: space-between; gap: 8px; margin-top: 16px; }
+.boton { border: 2px solid #444; padding: 10px 14px; font-size: 13px; text-align: center; background: #fff; }
+.boton.primario { background: #444; color: #fff; }
+.boton.inactivo { background: #bbb; border-color: #999; color: #eee; }
+.anotacion { font-size: 11px; color: #555; border-left: 3px solid #888; padding: 4px 8px; margin: 8px 0; background: #fafafa; }
+.calendario { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; font-size: 12px; text-align: center; }
+.dia { border: 1px solid #999; padding: 8px 0; }
+.dia.sin { background: #ddd; color: #999; }
+.dia.sel { border: 3px solid #222; font-weight: bold; }
+.horas { display: flex; flex-wrap: wrap; gap: 6px; }
+.hora { border: 2px solid #444; padding: 8px 10px; font-size: 13px; }
+.hora.sel { background: #444; color: #fff; }
+.aviso { border: 2px solid #444; padding: 10px; font-size: 13px; margin-bottom: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border: 1px solid #999; padding: 8px; text-align: left; }
+th { background: #d4d4d4; }
+.lateral { width: 190px; border-right: 2px solid #444; padding: 12px; }
+.lateral div { padding: 8px; margin-bottom: 4px; border: 1px solid #bbb; font-size: 13px; }
+.lateral .activo { border: 2px solid #222; background: #d4d4d4; font-weight: bold; }
+.principal { flex: 1; padding: 16px; }
+.indicadores { display: flex; gap: 8px; margin: 8px 0 14px; }
+.indicador { flex: 1; border: 2px solid #666; padding: 10px; font-size: 12px; }
+.indicador b { display: block; font-size: 18px; }
+.nota { margin: 0 auto 24px; width: 390px; font-size: 12px; color: #444; }
