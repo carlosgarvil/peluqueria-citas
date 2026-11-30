@@ -102,7 +102,16 @@ src/app/setup/       asistente de primer inicio
 src/app/(site)/      web pública, reservar/, mis-citas/, admin/…
 src/app/api/slots/   endpoint de huecos libres y presupuesto
 tests/               tests unitarios (Vitest)
+public/prueba-usuario/  grabación de pruebas con usuarios (rrweb): ver su README
+scripts/             analizar-grabacion.mjs: resume grabaciones de pruebas de usuario
 ```
+
+## Pruebas con usuarios
+
+Abre cualquier página con `?grabar=1` (por ejemplo `http://localhost:3000/?grabar=1`) para grabar
+una prueba con una persona real. La grabación se descarga como JSON y se abre con
+`public/prueba-usuario/reproductor.html`. Instrucciones completas en
+[public/prueba-usuario/README.md](public/prueba-usuario/README.md).
 
 ## Posibles ampliaciones
 - Notificaciones por email (recordatorio 24 h antes) con un contenedor Mailpit en desarrollo.

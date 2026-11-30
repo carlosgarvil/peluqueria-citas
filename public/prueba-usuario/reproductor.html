@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reproductor de pruebas de usuario</title>
+  <link rel="stylesheet" href="rrweb-player.min.css">
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; margin: 0; padding: 16px 24px; color: #111; background: #f4f4f4; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    .ayuda { color: #555; margin: 0 0 16px; }
+    .zona { border: 2px dashed #888; border-radius: 8px; padding: 20px; text-align: center; background: #fff; }
+    .zona.encima { border-color: #111; background: #eee; }
+    .rejilla { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; margin-top: 16px; align-items: start; }
+    @media (max-width: 1100px) { .rejilla { grid-template-columns: 1fr; } }
+    .panel { background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 12px 16px; }
+    .panel h2 { font-size: 16px; margin: 12px 0 4px; }
+    .panel h2:first-child { margin-top: 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    td, th { border-bottom: 1px solid #ddd; padding: 3px 4px; text-align: left; }
+    .cifras { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .cifra { background: #f4f4f4; border-radius: 6px; padding: 6px 8px; }
+    .cifra b { display: block; font-size: 20px; }
+    .aviso { color: #a00; }
+    .vacio { color: #777; }
+    #error { color: #a00; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Reproductor de pruebas de usuario</h1>
+  <p class="ayuda">Abre un fichero <code>prueba-usuario-….json</code>. Todo se procesa en este navegador: no hace falta conexión.</p>
+
+  <div class="zona" id="zona">
+    Arrastra aquí la grabación o <input type="file" id="fichero" accept=".json,application/json">
+  </div>
+  <div id="error"></div>
+
+  <div class="rejilla" id="rejilla" hidden>
+    <div id="reproductor"></div>
+    <div class="panel" id="resumen"></div>
+  </div>
+
+  <script src="rrweb-player.min.js"></script>
+  <script src="analisis.js"></script>
+  <script>
+    const Player = window.rrwebPlayer.default || window.rrwebPlayer;
+    let reproductor = null;
+
+    function esc(t) {
+      return String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    }
+
+    function tabla(filas, columnas, vacio) {
+      if (!filas.length) return `<p class="vacio">${vacio}</p>`;
+      return "<table><tr>" + columnas.map((c) => `<th>${c[0]}</th>`).join("") + "</tr>" +
+        filas.map((f) => "<tr>" + columnas.map((c) => `<td>${esc(f[c[1]])}</td>`).join("") + "</tr>").join("") + "</table>";
+    }
+
+    function mostrar(datos, nombre) {
+      const r = analizarGrabacion(datos);
+      document.getElementById("resumen").innerHTML = `
+        <h2>${esc(r.participante || nombre)}</h2>
+        <div class="cifras">
+          <div class="cifra"><b>${r.duracion}</b>duración</div>
+          <div class="cifra"><b>${r.paginas.length}</b>páginas visitadas</div>
+          <div class="cifra"><b>${r.clics}</b>clics o toques</div>
+          <div class="cifra"><b>${r.entradasTexto}</b>escrituras</div>
+          <div class="cifra ${r.pausas.length ? "aviso" : ""}"><b>${r.pausas.length}</b>pausas de 10 s o más</div>
+          <div class="cifra ${r.clicsRabia.length ? "aviso" : ""}"><b>${r.clicsRabia.length}</b>clics de rabia</div>
+        </div>
+        <h2>Recorrido</h2>
+        ${tabla(r.paginas, [["Desde", "desde"], ["Página", "ruta"], ["Tiempo", "tiempo"], ["Clics", "clics"]], "Sin páginas")}
+        <h2>Pausas (posibles atascos)</h2>
+        ${tabla(r.pausas, [["En", "en"], ["Duración", "duracion"], ["Página", "ruta"]], "Ninguna")}
+        <h2>Clics de rabia</h2>
+        ${tabla(r.clicsRabia, [["En", "en"], ["Página", "ruta"]], "Ninguno")}
+        <h2>Errores de JavaScript</h2>
+        ${tabla(r.errores, [["En", "en"], ["Mensaje", "mensaje"]], "Ninguno")}
+        <p class="vacio">Los minutos («En») coinciden con la barra del reproductor.</p>`;
+
+      const destino = document.getElementById("reproductor");
+      destino.innerHTML = "";
+      if (reproductor && reproductor.$destroy) reproductor.$destroy();
+      const eventos = Array.isArray(datos) ? datos : datos.eventos;
+      reproductor = new Player({
+        target: destino,
+        props: { events: eventos, width: Math.min(destino.clientWidth || 900, 1100), height: 560, autoPlay: false, showController: true, skipInactive: true },
+      });
+      document.getElementById("rejilla").hidden = false;
+    }
+
+    function abrir(fichero) {
+      document.getElementById("error").textContent = "";
+      fichero.text().then((texto) => {
+        try {
+          document.getElementById("rejilla").hidden = false;
+          mostrar(JSON.parse(texto), fichero.name);
+        } catch (e) {
+          document.getElementById("rejilla").hidden = true;
+          document.getElementById("error").textContent = "No se pudo abrir la grabación: " + e.message;
+        }
+      });
+    }
+
+    document.getElementById("fichero").addEventListener("change", (e) => e.target.files[0] && abrir(e.target.files[0]));
+    const zona = document.getElementById("zona");
+    zona.addEventListener("dragover", (e) => { e.preventDefault(); zona.classList.add("encima"); });
+    zona.addEventListener("dragleave", () => zona.classList.remove("encima"));
+    zona.addEventListener("drop", (e) => {
+      e.preventDefault();
+      zona.classList.remove("encima");
+      if (e.dataTransfer.files[0]) abrir(e.dataTransfer.files[0]);
+    });
+  </script>
+</body>
+</html>
