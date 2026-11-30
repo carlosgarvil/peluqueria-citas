@@ -1,0 +1,54 @@
+name: Caso de uso o funcionalidad
+description: Trabajo para implementar un caso de uso (o parte de él) de la memoria.
+title: "CU-XX: "
+labels: ["caso de uso"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Una issue por caso de uso o por parte de un caso de uso que quepa en pocos días.
+        Asígnala a quien la hace y ponle el milestone de su iteración.
+  - type: input
+    id: cu
+    attributes:
+      label: Caso de uso
+      description: Código y nombre, como en el apartado 6 de la memoria.
+      placeholder: "CU-04 Reservar cita con uno o varios tratamientos"
+    validations:
+      required: true
+  - type: input
+    id: requisitos
+    attributes:
+      label: Requisitos que cubre
+      placeholder: "RF-04, RF-06, RF-07 · RNF-06"
+    validations:
+      required: true
+  - type: textarea
+    id: alcance
+    attributes:
+      label: Qué hay que hacer
+      description: Lo que entra en esta issue. Si algo queda fuera, dilo.
+      placeholder: |
+        - Paso 1 del asistente: elegir tratamientos y ver duración y precio
+        - Fuera: descuentos (otra issue)
+    validations:
+      required: true
+  - type: textarea
+    id: aceptacion
+    attributes:
+      label: Cómo se comprueba que está terminada
+      description: Pruebas de aceptación (apartado 14.3) o criterios concretos.
+      placeholder: |
+        - [ ] PA-02: solo se ofrecen huecos continuos de al menos 75 min
+        - [ ] Tests unitarios de pricing.ts pasan
+    validations:
+      required: true
+  - type: dropdown
+    id: prioridad
+    attributes:
+      label: Prioridad
+      options:
+        - MVP
+        - Ampliación
+    validations:
+      required: true

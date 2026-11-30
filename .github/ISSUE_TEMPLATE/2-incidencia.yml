@@ -1,0 +1,49 @@
+name: Incidencia
+description: Algo no funciona como debería (plantilla del apartado 15.2 de la memoria).
+title: "INC: "
+labels: ["incidencia"]
+body:
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: Descripción y cómo reproducirla
+      description: Pasos exactos para que cualquiera del equipo vea el fallo.
+      placeholder: |
+        1. Entrar como cliente
+        2. Reservar corte + coloración el miércoles a las 9:30
+        3. Pulsar «Confirmar cita»
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Resultado esperado y resultado obtenido
+      placeholder: |
+        Esperado: la cita aparece en «Mis citas».
+        Obtenido: error 500 y la cita no se guarda.
+    validations:
+      required: true
+  - type: dropdown
+    id: gravedad
+    attributes:
+      label: Gravedad
+      description: Pon también la etiqueta de gravedad correspondiente.
+      options:
+        - Crítica (impide un caso de uso del MVP)
+        - Alta
+        - Media
+        - Baja
+    validations:
+      required: true
+  - type: input
+    id: afectado
+    attributes:
+      label: Requisito o caso de uso afectado
+      placeholder: "RF-06 / CU-04"
+    validations:
+      required: true
+  - type: textarea
+    id: evidencias
+    attributes:
+      label: Evidencias (opcional)
+      description: Captura, mensaje de error, minuto de una grabación de prueba de usuario...

@@ -103,8 +103,13 @@ src/app/(site)/      web pública, reservar/, mis-citas/, admin/…
 src/app/api/slots/   endpoint de huecos libres y presupuesto
 tests/               tests unitarios (Vitest)
 public/prueba-usuario/  grabación de pruebas con usuarios (rrweb): ver su README
-scripts/             analizar-grabacion.mjs: resume grabaciones de pruebas de usuario
+scripts/             analizar-grabacion.mjs (resume grabaciones de pruebas de usuario), crear-etiquetas.sh
+.github/             plantillas de issues (caso de uso, incidencia) y de pull request
 ```
+
+## Cómo contribuir
+
+Ramas, commits, pull requests, etiquetas y milestones: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Pruebas con usuarios
 
