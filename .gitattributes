@@ -1,0 +1,3 @@
+# Los scripts de shell siempre con finales de línea Unix (LF), también en Windows:
+# con CRLF, bash falla con errores como «$'\r': command not found».
+*.sh text eol=lf

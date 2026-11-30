@@ -44,6 +44,7 @@ se abre una pull request de `dev` a `main`.
 ## Etiquetas
 
 Se crean todas de una vez con `bash scripts/crear-etiquetas.sh` (necesita `gh auth login`).
+En Windows, ejecútalo desde **Git Bash**, no desde PowerShell: en PowerShell, `bash` intenta abrir WSL.
 
 - **Tipo:** `caso de uso`, `incidencia`, `mejora`, `documentación`, `pruebas`
 - **Alcance:** `MVP`, `ampliación`

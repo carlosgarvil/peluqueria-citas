@@ -8,7 +8,8 @@
 #   bash scripts/crear-etiquetas.sh                 # repositorio actual
 #   bash scripts/crear-etiquetas.sh usuario/repo    # otro repositorio
 #
-# En Windows funciona desde Git Bash. Se puede ejecutar varias veces:
+# En Windows hay que ejecutarlo desde Git Bash, no desde PowerShell (en VS Code:
+# Terminal > flecha junto al + > Git Bash). Se puede ejecutar varias veces:
 # si una etiqueta ya existe, se actualizan su color y su descripción.
 
 set -euo pipefail
